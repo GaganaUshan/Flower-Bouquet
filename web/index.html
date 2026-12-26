@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For You — A Letter &amp; Two Bouquets</title>
+  <title>For You — You have a letter</title>
+  <meta name="description" content="Tap to open a letter and a bouquet that never fades." />
+  <meta property="og:title" content="For You — You have a letter" />
+  <meta property="og:description" content="Tap to open a bouquet that never fades." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#fbf8f6" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -214,7 +219,7 @@
         </div>
 
         <div class="phone-frame">
-          <video id="bouquet-video" playsinline autoplay loop preload="auto"></video>
+          <video id="bouquet-video" playsinline muted autoplay loop preload="auto"></video>
           <div id="video-loading" class="video-loading" hidden>
             <div class="poly-spinner"></div>
             <span>Loading bouquet…</span>
