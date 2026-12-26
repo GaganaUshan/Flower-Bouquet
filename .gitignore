@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+snaps/
+preview_*.png
+preview_*.mp4
+/*.mp4
+!web/assets/*.mp4

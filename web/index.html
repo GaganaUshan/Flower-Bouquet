@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You — A Letter &amp; Two Bouquets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Low-Poly Pastel Geometric Background -->
+  <div class="poly-backdrop" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="poly-bg-svg">
+      <polygon points="0,0 420,0 240,260" fill="#F6E4E9" opacity="0.72" />
+      <polygon points="420,0 820,0 590,190 240,260" fill="#FDF7F2" opacity="0.85" />
+      <polygon points="820,0 1440,0 1160,280 590,190" fill="#E6EFFA" opacity="0.68" />
+      <polygon points="1440,0 1440,440 1160,280" fill="#DCE9F7" opacity="0.58" />
+      <polygon points="0,0 240,260 110,560 0,460" fill="#F2DDE4" opacity="0.55" />
+      <polygon points="240,260 590,190 480,520 110,560" fill="#FAF4F0" opacity="0.8" />
+      <polygon points="1160,280 1440,440 1280,760 960,590" fill="#E5F1EC" opacity="0.55" />
+      <polygon points="0,460 110,560 280,900 0,900" fill="#EAEFF8" opacity="0.62" />
+      <polygon points="110,560 480,520 640,900 280,900" fill="#F8ECEF" opacity="0.65" />
+      <polygon points="960,590 1280,760 1440,900 840,900" fill="#F4E5EA" opacity="0.62" />
+      <polygon points="1280,760 1440,440 1440,900" fill="#E3EDF8" opacity="0.68" />
+    </svg>
+    <!-- Floating pastel low-poly crystal shards -->
+    <svg class="shard shard-1" viewBox="0 0 80 80">
+      <polygon points="40,4 74,36 40,76 6,36" fill="#F2CFD9" opacity="0.55" />
+      <polygon points="40,4 74,36 40,42" fill="#FFFFFF" opacity="0.55" />
+    </svg>
+    <svg class="shard shard-2" viewBox="0 0 80 80">
+      <polygon points="40,6 72,56 10,64" fill="#CFE1F5" opacity="0.58" />
+      <polygon points="40,6 72,56 38,44" fill="#FFFFFF" opacity="0.5" />
+    </svg>
+    <svg class="shard shard-3" viewBox="0 0 80 80">
+      <polygon points="36,8 70,32 52,72 12,48" fill="#D5EBE1" opacity="0.55" />
+      <polygon points="36,8 70,32 38,40" fill="#FFFFFF" opacity="0.45" />
+    </svg>
+  </div>
+
+  <main class="app-shell">
+    <!-- ================================================================
+         VIEW 1: FLOATING MINIMALIST POLYGONAL LETTER
+         ================================================================ -->
+    <section id="view-letter" class="view view-active" aria-label="Floating Letter">
+      <div class="letter-stage">
+        <p class="eyebrow">A SMALL NOTE FOR YOU</p>
+
+        <button id="envelope-btn" class="envelope-wrap" type="button" aria-label="Tap to open letter">
+          <div class="envelope-3d">
+            <!-- Back panel of envelope -->
+            <div class="env-back"></div>
+
+            <!-- Rising minimalist letter card inside -->
+            <div class="env-letter-card">
+              <div class="letter-card-inner">
+                <span class="letter-mini-tag">for you</span>
+                <div class="letter-lines">
+                  <span></span>
+                  <span></span>
+                  <span class="short"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Front polygonal pocket -->
+            <svg class="env-front-svg" viewBox="0 0 360 230" aria-hidden="true">
+              <!-- Left triangular facet -->
+              <polygon points="0,0 180,126 0,230" fill="#F8ECEF" />
+              <!-- Right triangular facet -->
+              <polygon points="360,0 180,126 360,230" fill="#F4E3E8" />
+              <!-- Bottom triangular facet -->
+              <polygon points="0,230 180,114 360,230" fill="#FFFDFC" />
+              <!-- Crisp minimalist facet crease lines -->
+              <polyline points="0,0 180,126 360,0" fill="none" stroke="#E4CBD2" stroke-width="1.2" />
+              <polyline points="0,230 180,114 360,230" fill="none" stroke="#E8D4DA" stroke-width="1.2" />
+              <rect x="0.75" y="0.75" width="358.5" height="228.5" rx="14" fill="none" stroke="#E2C8D0" stroke-width="1.5" />
+            </svg>
+
+            <!-- Animated polygonal top flap -->
+            <div class="env-flap">
+              <svg viewBox="0 0 360 140" aria-hidden="true">
+                <polygon points="2,2 358,2 180,132" fill="#FFFBF9" stroke="#E2C8D0" stroke-width="1.5" stroke-linejoin="round" />
+                <polygon points="2,2 180,132 180,2" fill="#FAF0F3" opacity="0.55" />
+              </svg>
+            </div>
+
+            <!-- Low-poly geometric wax seal -->
+            <div class="wax-seal" aria-hidden="true">
+              <svg viewBox="0 0 68 68">
+                <polygon points="34,3 58,15 64,41 47,63 21,63 4,41 10,15" fill="#DF95A6" />
+                <polygon points="34,3 58,15 34,34 10,15" fill="#EBB0BE" />
+                <polygon points="58,15 64,41 34,34" fill="#D48296" />
+                <polygon points="34,34 47,63 21,63" fill="#C97489" />
+                <!-- Minimal polygonal heart -->
+                <polygon points="34,44 23,33 27,26 34,30 41,26 45,33" fill="#FFF8FA" />
+              </svg>
+            </div>
+          </div>
+          <div class="envelope-shadow"></div>
+        </button>
+
+        <h1 class="letter-title">You have a letter</h1>
+        <p class="letter-hint">Tap the envelope to open</p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 2: TWO POLYGONAL EXPERIENCE OPTIONS
+         ================================================================ -->
+    <section id="view-options" class="view" aria-label="Choose Your Bouquet" hidden>
+      <div class="options-container">
+        <header class="options-header">
+          <button id="btn-fold" class="ghost-pill" type="button">← Fold letter</button>
+          <p class="eyebrow">FOR YOU · TWO ETERNAL BOUQUETS</p>
+          <h2 class="options-title">Choose how it blooms</h2>
+          <p class="options-sub">Pick either visual experience below — both bloom endlessly.</p>
+        </header>
+
+        <div class="cards-grid">
+          <!-- OPTION 1: RED ROSES ASCII SPLIT-SCREEN MP4 -->
+          <article class="choice-card card-rose" data-choice="ascii" tabindex="0" role="button" aria-label="Open Red Roses ASCII Bouquet">
+            <div class="card-poly-art">
+              <!-- Minimalist Low-Poly Red Rose SVG -->
+              <svg viewBox="0 0 240 165" class="poly-illustration" aria-hidden="true">
+                <!-- Soft pastel backdrop diamond -->
+                <polygon points="120,10 212,82 120,155 28,82" fill="#FCEEF1" />
+                <polygon points="120,10 212,82 120,82" fill="#F8E1E7" opacity="0.65" />
+                <!-- Geometric stem & low-poly leaves -->
+                <polygon points="118,92 122,92 123,148 117,148" fill="#9BBFA9" />
+                <polygon points="118,122 86,104 96,128" fill="#B5D4C1" />
+                <polygon points="122,118 154,100 144,126" fill="#9EC2AC" />
+                <!-- Low-poly faceted crimson rose bloom -->
+                <polygon points="120,28 152,50 142,88 98,88 88,50" fill="#E27A8B" />
+                <polygon points="120,28 152,50 120,62" fill="#F09BA8" />
+                <polygon points="120,28 88,50 120,62" fill="#D46577" />
+                <polygon points="88,50 98,88 120,62" fill="#C45367" />
+                <polygon points="152,50 142,88 120,62" fill="#DE7082" />
+                <polygon points="98,88 142,88 120,62" fill="#B6465B" />
+                <!-- Inner spiral facet highlight -->
+                <polygon points="120,44 134,56 120,68 106,56" fill="#F9C5CE" />
+                <!-- Tiny ASCII glyph accents -->
+                <text x="42" y="54" class="svg-mono" fill="#C98A97">@</text>
+                <text x="184" y="48" class="svg-mono" fill="#C98A97">*</text>
+                <text x="174" y="132" class="svg-mono" fill="#B68B95">;</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <span class="card-badge badge-rose">OPTION 01 · RED ASCII + CODE</span>
+              <h3 class="card-title">Real Flowers Die. These Don't.</h3>
+              <p class="card-desc">
+                A 3D procedural red rose bouquet rendered in crisp terminal dot-matrix art, paired with live scrolling Python source code.
+              </p>
+              <span class="card-cta cta-rose">
+                <span>Watch Red ASCII Bouquet</span>
+                <span class="arrow">→</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- OPTION 2: ICE-FLOWER LUMINOUS GPU BOUQUET -->
+          <article class="choice-card card-ice" data-choice="ice" tabindex="0" role="button" aria-label="Open Ice-Flower Bouquet">
+            <div class="card-poly-art">
+              <!-- Minimalist Low-Poly Ice-Flower Crystal SVG -->
+              <svg viewBox="0 0 240 165" class="poly-illustration" aria-hidden="true">
+                <!-- Soft ice-pastel backdrop diamond -->
+                <polygon points="120,10 212,82 120,155 28,82" fill="#EDF4FC" />
+                <polygon points="120,10 212,82 120,82" fill="#DFECF9" opacity="0.7" />
+                <!-- Translucent low-poly cone wrap -->
+                <polygon points="84,84 156,84 120,148" fill="#D3E2F4" opacity="0.75" />
+                <polygon points="120,84 156,84 120,148" fill="#E7F0FA" opacity="0.85" />
+                <!-- Crystalline low-poly petals -->
+                <polygon points="120,24 140,76 120,90 100,76" fill="#FFFFFF" />
+                <polygon points="120,24 140,76 120,90" fill="#DCEBFB" />
+                <polygon points="74,56 120,90 92,86" fill="#BDD7F2" />
+                <polygon points="166,56 120,90 148,86" fill="#CBE1F6" />
+                <polygon points="88,36 120,90 100,76" fill="#D8E9FA" />
+                <polygon points="152,36 120,90 140,76" fill="#EDF5FD" />
+                <!-- Glowing crystal heart -->
+                <polygon points="120,56 130,72 120,84 110,72" fill="#FFFDF9" stroke="#B7D2EE" stroke-width="1" />
+                <!-- Tiny sparkling diamond motes -->
+                <polygon points="56,42 60,48 56,54 52,48" fill="#9BBCE2" />
+                <polygon points="186,46 189,51 186,56 183,51" fill="#9BBCE2" />
+                <polygon points="178,120 181,124 178,128 175,124" fill="#B5CEE8" />
+              </svg>
+            </div>
+            <div class="card-body">
+              <span class="card-badge badge-ice">OPTION 02 · ICE-FLOWER GLSL</span>
+              <h3 class="card-title">Ice-Flower Crystal Bouquet</h3>
+              <p class="card-desc">
+                Translucent backlit crystal petals, 110,000+ luminous light grains, frosted V-cone wrap, and soft GPU HDR bloom.
+              </p>
+              <span class="card-cta cta-ice">
+                <span>Watch Ice-Flower Bouquet</span>
+                <span class="arrow">→</span>
+              </span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 3: MINIMALIST 9:16 CINEMA PLAYER
+         ================================================================ -->
+    <section id="view-player" class="view" aria-label="Bouquet Cinema Player" hidden>
+      <div class="player-layout">
+        <div class="player-topbar">
+          <button id="btn-back" class="ghost-pill" type="button">← All options</button>
+          <span id="player-badge" class="card-badge badge-rose">RED ASCII + CODE</span>
+          <button id="btn-switch" class="ghost-pill" type="button">Switch to Ice-Flower ↻</button>
+        </div>
+
+        <div class="phone-frame">
+          <video id="bouquet-video" playsinline autoplay loop preload="auto"></video>
+          <div id="video-loading" class="video-loading" hidden>
+            <div class="poly-spinner"></div>
+            <span>Loading bouquet…</span>
+          </div>
+        </div>
+
+        <div class="player-controls">
+          <button id="btn-play-pause" class="ctrl-btn" type="button">Pause</button>
+          <button id="btn-replay" class="ctrl-btn" type="button">Replay ↺</button>
+          <div class="progress-track" id="progress-track" role="progressbar" aria-label="Playback progress">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span id="time-label" class="time-label">0:00 / 0:15</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

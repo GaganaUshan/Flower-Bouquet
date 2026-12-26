@@ -1,0 +1,676 @@
+/* ==========================================================================
+   Light Pastel Minimalist Polygonal Web App — "For You"
+   ========================================================================== */
+
+:root {
+  --bg: #fbf8f6;
+  --ink: #3a3238;
+  --ink-muted: #7e727a;
+  --surface: rgba(255, 255, 255, 0.80);
+  --surface-strong: rgba(255, 255, 255, 0.94);
+  --border: rgba(214, 194, 202, 0.55);
+
+  --rose-soft: #fae9ee;
+  --rose-accent: #c96277;
+  --rose-border: rgba(214, 134, 152, 0.45);
+
+  --ice-soft: #eaf2fb;
+  --ice-accent: #5d84b3;
+  --ice-border: rgba(138, 174, 214, 0.48);
+
+  --shadow-soft: 0 22px 50px -24px rgba(96, 72, 84, 0.22);
+  --shadow-hover: 0 28px 60px -22px rgba(96, 72, 84, 0.30);
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Low-Poly Pastel Background
+   -------------------------------------------------------------------------- */
+.poly-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.poly-bg-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.shard {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  filter: drop-shadow(0 12px 18px rgba(120, 96, 112, 0.08));
+}
+
+.shard-1 {
+  top: 12%;
+  left: 9%;
+  animation: driftSlow 9s ease-in-out infinite;
+}
+
+.shard-2 {
+  top: 18%;
+  right: 11%;
+  width: 78px;
+  animation: driftSlow 11s ease-in-out infinite reverse;
+}
+
+.shard-3 {
+  bottom: 14%;
+  left: 14%;
+  width: 60px;
+  animation: driftSlow 10s ease-in-out 1.5s infinite;
+}
+
+@keyframes driftSlow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-16px) rotate(8deg); }
+}
+
+/* --------------------------------------------------------------------------
+   App Shell & View Transitions
+   -------------------------------------------------------------------------- */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 20px;
+}
+
+.view {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.view.view-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.view[hidden] {
+  display: none !important;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   VIEW 1: Floating Minimalist Polygonal Envelope
+   -------------------------------------------------------------------------- */
+.letter-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 440px;
+}
+
+.envelope-wrap {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 28px 18px 40px;
+  cursor: pointer;
+  outline: none;
+  perspective: 1100px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.envelope-3d {
+  position: relative;
+  width: 340px;
+  height: 218px;
+  animation: floatEnvelope 4.2s ease-in-out infinite;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.envelope-wrap:hover .envelope-3d,
+.envelope-wrap:focus-visible .envelope-3d {
+  transform: scale(1.035) translateY(-4px);
+}
+
+@keyframes floatEnvelope {
+  0%, 100% { transform: translateY(0px) rotate(-0.6deg); }
+  50% { transform: translateY(-14px) rotate(0.7deg); }
+}
+
+.env-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: linear-gradient(155deg, #f3e1e7 0%, #ede3ec 100%);
+  border: 1.5px solid #e2c8d0;
+  box-shadow: var(--shadow-soft);
+}
+
+.env-letter-card {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 14px;
+  height: 178px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #ece0e4;
+  box-shadow: 0 10px 26px -14px rgba(80, 56, 68, 0.25);
+  z-index: 2;
+  transform: translateY(0);
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+
+.letter-card-inner {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.letter-mini-tag {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--rose-accent);
+}
+
+.letter-lines {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.letter-lines span {
+  display: block;
+  height: 4px;
+  width: 78%;
+  border-radius: 99px;
+  background: #f0e4e8;
+}
+
+.letter-lines span.short {
+  width: 48%;
+}
+
+.env-front-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 132px;
+  z-index: 4;
+  transform-origin: top center;
+  transition: transform 0.62s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.env-flap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 5px 10px rgba(102, 74, 88, 0.08));
+}
+
+.wax-seal {
+  position: absolute;
+  top: 86px;
+  left: 50%;
+  width: 58px;
+  height: 58px;
+  margin-left: -29px;
+  z-index: 5;
+  filter: drop-shadow(0 6px 12px rgba(176, 86, 108, 0.26));
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.wax-seal svg {
+  width: 100%;
+  height: 100%;
+}
+
+.envelope-shadow {
+  width: 240px;
+  height: 22px;
+  margin: 18px auto 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(122, 92, 106, 0.20) 0%, rgba(122, 92, 106, 0) 72%);
+  animation: shadowBreath 4.2s ease-in-out infinite;
+}
+
+@keyframes shadowBreath {
+  0%, 100% { transform: scale(1); opacity: 0.78; }
+  50% { transform: scale(0.86); opacity: 0.48; }
+}
+
+/* Open state animation */
+.envelope-wrap.is-opening .envelope-3d {
+  animation: none;
+  transform: translateY(12px);
+}
+
+.envelope-wrap.is-opening .wax-seal {
+  transform: scale(0.4) rotate(24deg);
+  opacity: 0;
+}
+
+.envelope-wrap.is-opening .env-flap {
+  transform: rotateX(176deg);
+  z-index: 1;
+}
+
+.envelope-wrap.is-opening .env-letter-card {
+  transform: translateY(-96px);
+}
+
+.letter-title {
+  margin: 4px 0 6px;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.5vw, 2.8rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.letter-hint {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   VIEW 2: Two Minimalist Polygonal Option Cards
+   -------------------------------------------------------------------------- */
+.options-container {
+  width: 100%;
+  max-width: 880px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.options-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.options-title {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.5vw, 2.85rem);
+  font-weight: 500;
+}
+
+.options-sub {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+}
+
+.cards-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.choice-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid var(--border);
+  border-radius: 22px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.choice-card:hover,
+.choice-card:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  outline: none;
+}
+
+.card-rose:hover,
+.card-rose:focus-visible {
+  border-color: var(--rose-border);
+}
+
+.card-ice:hover,
+.card-ice:focus-visible {
+  border-color: var(--ice-border);
+}
+
+.card-poly-art {
+  padding: 24px 20px 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.poly-illustration {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.choice-card:hover .poly-illustration {
+  transform: scale(1.05);
+}
+
+.svg-mono {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.card-body {
+  padding: 12px 26px 28px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-badge {
+  align-self: flex-start;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+
+.badge-rose {
+  background: var(--rose-soft);
+  color: var(--rose-accent);
+}
+
+.badge-ice {
+  background: var(--ice-soft);
+  color: var(--ice-accent);
+}
+
+.card-title {
+  margin: 14px 0 8px;
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.card-desc {
+  margin: 0 0 22px;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  flex: 1;
+}
+
+.card-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.cta-rose {
+  background: var(--rose-soft);
+  color: var(--rose-accent);
+}
+
+.choice-card:hover .cta-rose {
+  background: #f5dce3;
+}
+
+.cta-ice {
+  background: var(--ice-soft);
+  color: var(--ice-accent);
+}
+
+.choice-card:hover .cta-ice {
+  background: #dbe8f8;
+}
+
+.card-cta .arrow {
+  transition: transform 0.25s ease;
+}
+
+.choice-card:hover .card-cta .arrow {
+  transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+   Buttons & Pills
+   -------------------------------------------------------------------------- */
+.ghost-pill {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 8px 15px;
+  border-radius: 999px;
+  cursor: pointer;
+  margin-bottom: 14px;
+  transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.ghost-pill:hover {
+  background: #ffffff;
+  border-color: rgba(180, 152, 166, 0.7);
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   VIEW 3: Minimalist 9:16 Cinema Player
+   -------------------------------------------------------------------------- */
+.player-layout {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.player-topbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.player-topbar .ghost-pill {
+  margin-bottom: 0;
+}
+
+.phone-frame {
+  position: relative;
+  height: min(74vh, 760px);
+  aspect-ratio: 9 / 16;
+  max-width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #050508;
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 28px 64px -20px rgba(64, 48, 58, 0.34),
+              0 0 0 1px rgba(206, 186, 196, 0.55);
+}
+
+.phone-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(10, 10, 16, 0.72);
+  color: #f4e8ee;
+  font-size: 0.86rem;
+}
+
+.poly-spinner {
+  width: 28px;
+  height: 28px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #f4b8c8;
+  transform: rotate(45deg);
+  animation: spinPoly 1s linear infinite;
+}
+
+@keyframes spinPoly {
+  to { transform: rotate(405deg); }
+}
+
+.player-controls {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+.ctrl-btn {
+  border: none;
+  background: #f4eaee;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.ctrl-btn:hover {
+  background: #ebd8df;
+}
+
+.progress-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 99px;
+  background: #ebe2e6;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #df889b, #8eb2dc);
+  border-radius: 99px;
+  transition: width 0.1s linear;
+}
+
+.time-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Adjustments
+   -------------------------------------------------------------------------- */
+@media (max-width: 720px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .envelope-3d {
+    width: 300px;
+    height: 192px;
+  }
+
+  .wax-seal {
+    top: 74px;
+  }
+
+  .player-topbar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
