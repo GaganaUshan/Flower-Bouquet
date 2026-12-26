@@ -139,17 +139,26 @@ btnReplay.addEventListener("click", () => {
   videoEl.play();
 });
 
-videoEl.addEventListener("playing", () => {
+function hideLoader() {
   videoLoading.hidden = true;
+}
+
+videoEl.addEventListener("playing", () => {
+  hideLoader();
   btnPlayPause.textContent = "Pause";
 });
+
+videoEl.addEventListener("canplay", hideLoader);
+videoEl.addEventListener("loadeddata", hideLoader);
 
 videoEl.addEventListener("pause", () => {
   btnPlayPause.textContent = "Play";
 });
 
 videoEl.addEventListener("waiting", () => {
-  videoLoading.hidden = false;
+  if (videoEl.readyState < 3) {
+    videoLoading.hidden = false;
+  }
 });
 
 function fmtTime(sec) {

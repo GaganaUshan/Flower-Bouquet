@@ -583,6 +583,11 @@ body {
   background: rgba(10, 10, 16, 0.72);
   color: #f4e8ee;
   font-size: 0.86rem;
+  pointer-events: none;
+}
+
+.video-loading[hidden] {
+  display: none !important;
 }
 
 .poly-spinner {
