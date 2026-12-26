@@ -361,8 +361,10 @@ body {
 
 .cards-grid {
   width: 100%;
+  max-width: 780px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 24px;
 }
 
@@ -374,61 +376,86 @@ body {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1.5px solid var(--border);
-  border-radius: 22px;
+  border-radius: 26px;
   overflow: hidden;
   cursor: pointer;
   box-shadow: var(--shadow-soft);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.3s ease,
-              border-color 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease,
+              border-color 0.35s ease,
+              background 0.35s ease;
 }
 
 .choice-card:hover,
-.choice-card:focus-visible {
+.choice-card:focus-visible,
+.choice-card.is-selected {
   transform: translateY(-6px);
   box-shadow: var(--shadow-hover);
+  background: var(--surface-strong);
   outline: none;
 }
 
 .card-rose:hover,
-.card-rose:focus-visible {
+.card-rose:focus-visible,
+.card-rose.is-selected {
   border-color: var(--rose-border);
 }
 
 .card-ice:hover,
-.card-ice:focus-visible {
+.card-ice:focus-visible,
+.card-ice.is-selected {
   border-color: var(--ice-border);
 }
 
 .card-poly-art {
-  padding: 24px 20px 10px;
+  padding: 36px 24px 32px;
   display: flex;
   justify-content: center;
   align-items: center;
+  transition: padding 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.choice-card.is-selected .card-poly-art {
+  padding: 26px 24px 8px;
 }
 
 .poly-illustration {
   width: 100%;
-  max-width: 240px;
+  max-width: 230px;
   height: auto;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.choice-card:hover .poly-illustration {
-  transform: scale(1.05);
+.choice-card:hover .poly-illustration,
+.choice-card.is-selected .poly-illustration {
+  transform: scale(1.06);
 }
 
-.svg-mono {
-  font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 500;
+/* Smooth icon-only -> reveal heartwarming note when selected */
+.card-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.35s ease;
+}
+
+.choice-card.is-selected .card-reveal {
+  grid-template-rows: 1fr;
+  opacity: 1;
 }
 
 .card-body {
-  padding: 12px 26px 28px;
+  overflow: hidden;
+  padding: 0 26px;
   display: flex;
   flex-direction: column;
-  flex: 1;
+  text-align: center;
+  transition: padding 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.choice-card.is-selected .card-body {
+  padding: 6px 26px 26px;
 }
 
 .card-badge {
@@ -468,13 +495,17 @@ body {
 }
 
 .card-cta {
+  width: 100%;
+  border: none;
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
   padding: 12px 16px;
   border-radius: 12px;
+  font-family: var(--font-sans);
   font-size: 0.88rem;
   font-weight: 600;
+  cursor: pointer;
   transition: background 0.25s ease, transform 0.25s ease;
 }
 

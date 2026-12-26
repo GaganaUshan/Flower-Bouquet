@@ -119,88 +119,77 @@
       <div class="options-container">
         <header class="options-header">
           <button id="btn-fold" class="ghost-pill" type="button">← Fold letter</button>
-          <p class="eyebrow">FOR YOU · TWO ETERNAL BOUQUETS</p>
-          <h2 class="options-title">Choose how it blooms</h2>
-          <p class="options-sub">Pick either visual experience below — both bloom endlessly.</p>
+          <p class="eyebrow">FOR YOU · ALWAYS</p>
+          <h2 class="options-title">Choose a bloom</h2>
+          <p class="options-sub">Tap an icon to read its note, then open it.</p>
         </header>
 
         <div class="cards-grid">
-          <!-- OPTION 1: RED ROSES ASCII SPLIT-SCREEN MP4 -->
-          <article class="choice-card card-rose" data-choice="ascii" tabindex="0" role="button" aria-label="Open Red Roses ASCII Bouquet">
+          <!-- OPTION 1: CRIMSON ROSE (Icon-only until selected) -->
+          <article class="choice-card card-rose" data-choice="ascii" tabindex="0" role="button" aria-expanded="false" aria-label="Select Crimson Rose">
             <div class="card-poly-art">
               <!-- Minimalist Low-Poly Red Rose SVG -->
               <svg viewBox="0 0 240 165" class="poly-illustration" aria-hidden="true">
-                <!-- Soft pastel backdrop diamond -->
                 <polygon points="120,10 212,82 120,155 28,82" fill="#FCEEF1" />
                 <polygon points="120,10 212,82 120,82" fill="#F8E1E7" opacity="0.65" />
-                <!-- Geometric stem & low-poly leaves -->
                 <polygon points="118,92 122,92 123,148 117,148" fill="#9BBFA9" />
                 <polygon points="118,122 86,104 96,128" fill="#B5D4C1" />
                 <polygon points="122,118 154,100 144,126" fill="#9EC2AC" />
-                <!-- Low-poly faceted crimson rose bloom -->
                 <polygon points="120,28 152,50 142,88 98,88 88,50" fill="#E27A8B" />
                 <polygon points="120,28 152,50 120,62" fill="#F09BA8" />
                 <polygon points="120,28 88,50 120,62" fill="#D46577" />
                 <polygon points="88,50 98,88 120,62" fill="#C45367" />
                 <polygon points="152,50 142,88 120,62" fill="#DE7082" />
                 <polygon points="98,88 142,88 120,62" fill="#B6465B" />
-                <!-- Inner spiral facet highlight -->
                 <polygon points="120,44 134,56 120,68 106,56" fill="#F9C5CE" />
-                <!-- Tiny ASCII glyph accents -->
-                <text x="42" y="54" class="svg-mono" fill="#C98A97">@</text>
-                <text x="184" y="48" class="svg-mono" fill="#C98A97">*</text>
-                <text x="174" y="132" class="svg-mono" fill="#B68B95">;</text>
               </svg>
             </div>
-            <div class="card-body">
-              <span class="card-badge badge-rose">OPTION 01 · RED ASCII + CODE</span>
-              <h3 class="card-title">Real Flowers Die. These Don't.</h3>
-              <p class="card-desc">
-                A 3D procedural red rose bouquet rendered in crisp terminal dot-matrix art, paired with live scrolling Python source code.
-              </p>
-              <span class="card-cta cta-rose">
-                <span>Watch Red ASCII Bouquet</span>
-                <span class="arrow">→</span>
-              </span>
+            <div class="card-reveal">
+              <div class="card-body">
+                <h3 class="card-title">A rose that never fades</h3>
+                <p class="card-desc">
+                  Real flowers wither with the seasons, so I made one that stays — a quiet reminder that some feelings are meant to last.
+                </p>
+                <button class="card-cta cta-rose" type="button" data-open="ascii">
+                  <span>Open this bouquet</span>
+                  <span class="arrow">→</span>
+                </button>
+              </div>
             </div>
           </article>
 
-          <!-- OPTION 2: ICE-FLOWER LUMINOUS GPU BOUQUET -->
-          <article class="choice-card card-ice" data-choice="ice" tabindex="0" role="button" aria-label="Open Ice-Flower Bouquet">
+          <!-- OPTION 2: CRYSTAL BLOOM (Icon-only until selected) -->
+          <article class="choice-card card-ice" data-choice="ice" tabindex="0" role="button" aria-expanded="false" aria-label="Select Crystal Bloom">
             <div class="card-poly-art">
               <!-- Minimalist Low-Poly Ice-Flower Crystal SVG -->
               <svg viewBox="0 0 240 165" class="poly-illustration" aria-hidden="true">
-                <!-- Soft ice-pastel backdrop diamond -->
                 <polygon points="120,10 212,82 120,155 28,82" fill="#EDF4FC" />
                 <polygon points="120,10 212,82 120,82" fill="#DFECF9" opacity="0.7" />
-                <!-- Translucent low-poly cone wrap -->
                 <polygon points="84,84 156,84 120,148" fill="#D3E2F4" opacity="0.75" />
                 <polygon points="120,84 156,84 120,148" fill="#E7F0FA" opacity="0.85" />
-                <!-- Crystalline low-poly petals -->
                 <polygon points="120,24 140,76 120,90 100,76" fill="#FFFFFF" />
                 <polygon points="120,24 140,76 120,90" fill="#DCEBFB" />
                 <polygon points="74,56 120,90 92,86" fill="#BDD7F2" />
                 <polygon points="166,56 120,90 148,86" fill="#CBE1F6" />
                 <polygon points="88,36 120,90 100,76" fill="#D8E9FA" />
                 <polygon points="152,36 120,90 140,76" fill="#EDF5FD" />
-                <!-- Glowing crystal heart -->
                 <polygon points="120,56 130,72 120,84 110,72" fill="#FFFDF9" stroke="#B7D2EE" stroke-width="1" />
-                <!-- Tiny sparkling diamond motes -->
                 <polygon points="56,42 60,48 56,54 52,48" fill="#9BBCE2" />
                 <polygon points="186,46 189,51 186,56 183,51" fill="#9BBCE2" />
                 <polygon points="178,120 181,124 178,128 175,124" fill="#B5CEE8" />
               </svg>
             </div>
-            <div class="card-body">
-              <span class="card-badge badge-ice">OPTION 02 · ICE-FLOWER GLSL</span>
-              <h3 class="card-title">Ice-Flower Crystal Bouquet</h3>
-              <p class="card-desc">
-                Translucent backlit crystal petals, 110,000+ luminous light grains, frosted V-cone wrap, and soft GPU HDR bloom.
-              </p>
-              <span class="card-cta cta-ice">
-                <span>Watch Ice-Flower Bouquet</span>
-                <span class="arrow">→</span>
-              </span>
+            <div class="card-reveal">
+              <div class="card-body">
+                <h3 class="card-title">A glow kept just for you</h3>
+                <p class="card-desc">
+                  Petals woven from gentle light and stillness — whenever you open this, may it bring a little warmth to your day.
+                </p>
+                <button class="card-cta cta-ice" type="button" data-open="ice">
+                  <span>Open this bouquet</span>
+                  <span class="arrow">→</span>
+                </button>
+              </div>
             </div>
           </article>
         </div>
@@ -213,9 +202,9 @@
     <section id="view-player" class="view" aria-label="Bouquet Cinema Player" hidden>
       <div class="player-layout">
         <div class="player-topbar">
-          <button id="btn-back" class="ghost-pill" type="button">← All options</button>
-          <span id="player-badge" class="card-badge badge-rose">RED ASCII + CODE</span>
-          <button id="btn-switch" class="ghost-pill" type="button">Switch to Ice-Flower ↻</button>
+          <button id="btn-back" class="ghost-pill" type="button">← Back</button>
+          <span id="player-badge" class="card-badge badge-rose">CRIMSON ROSE</span>
+          <button id="btn-switch" class="ghost-pill" type="button">Other bloom ↻</button>
         </div>
 
         <div class="phone-frame">

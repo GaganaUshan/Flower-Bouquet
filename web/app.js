@@ -6,17 +6,17 @@ const EXPERIENCES = {
   ascii: {
     id: "ascii",
     src: "assets/red_ascii_bouquet.mp4",
-    badge: "RED ASCII + CODE",
+    badge: "CRIMSON ROSE",
     badgeClass: "badge-rose",
-    switchLabel: "Switch to Ice-Flower ↻",
+    switchLabel: "Other bloom ↻",
     other: "ice",
   },
   ice: {
     id: "ice",
     src: "assets/ice_flower_bouquet.mp4",
-    badge: "ICE-FLOWER GLSL",
+    badge: "CRYSTAL BLOOM",
     badgeClass: "badge-ice",
-    switchLabel: "Switch to Red ASCII ↻",
+    switchLabel: "Other bloom ↻",
     other: "ascii",
   },
 };
@@ -73,8 +73,27 @@ envelopeBtn.addEventListener("click", () => {
 
 // Fold letter back to landing view
 btnFold.addEventListener("click", () => {
+  clearSelectedCards();
   showView(viewLetter);
 });
+
+const choiceCards = Array.from(document.querySelectorAll(".choice-card"));
+
+function clearSelectedCards() {
+  choiceCards.forEach((c) => {
+    c.classList.remove("is-selected");
+    c.setAttribute("aria-expanded", "false");
+  });
+}
+
+function selectCard(card) {
+  const alreadySelected = card.classList.contains("is-selected");
+  clearSelectedCards();
+  if (!alreadySelected) {
+    card.classList.add("is-selected");
+    card.setAttribute("aria-expanded", "true");
+  }
+}
 
 // 2. Choose either bouquet option
 function openExperience(choiceKey) {
@@ -104,13 +123,33 @@ function openExperience(choiceKey) {
   }
 }
 
-document.querySelectorAll(".choice-card").forEach((card) => {
+choiceCards.forEach((card) => {
   const key = card.getAttribute("data-choice");
-  card.addEventListener("click", () => openExperience(key));
+  const openBtn = card.querySelector("[data-open]");
+
+  if (openBtn) {
+    openBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openExperience(key);
+    });
+  }
+
+  card.addEventListener("click", () => {
+    if (card.classList.contains("is-selected")) {
+      openExperience(key);
+    } else {
+      selectCard(card);
+    }
+  });
+
   card.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      openExperience(key);
+      if (card.classList.contains("is-selected")) {
+        openExperience(key);
+      } else {
+        selectCard(card);
+      }
     }
   });
 });
